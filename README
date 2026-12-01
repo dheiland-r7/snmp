@@ -43,3 +43,29 @@ Keyword returns trap community string --> traphost
 
 These scripts should be considered usable proof of concept beta code. Further updates will be made to improve the code and better format the output of the data recovered.
 
+
+A updated dump version was added snmpDumpV2 with more autoscan features
+
+Syntax: "snmpDump_updated.py target community timeout threads"
+
+-----------------------------------------------------------
+example-1:   ./snmpDump_updated.py 192.168.0.1 public 2 1
+example-2:   ./snmpDump_updated.py ipfile.txt public 2 4
+example-3:   ./snmpDump_updated.py 10.10.10.0/24 public 2 10
+example-4:   ./snmpDump_updated.py 10.10.10.2-200 public 2 10
+example-5:   ./snmpDump_updated.py 10.10.9-11.2-200 public 2 10
+example-6:   ./snmpDump_updated.py '10.10.10.10,10.10.11.0/24' public 2 10
+-----------------------------------------------------------
+target    : Single IP, CIDR, IP range, mixed targets or target file
+community : SNMP community string (e.g. public)
+timeout   : Timeout in seconds per request
+threads   : Number of concurrent walks
+-h, --help: Display this help menu
+
+SNMP walk : SNMPv2c, starting at OID .1
+Output    : IPADDRESS.txt (complete), IPADDRESS.txt.part (incomplete)
+Target files accept mixed formats, blank lines and # comments.
+Requires Python 3 and snmpbulkwalk (sudo apt install snmp).
+
+
+
